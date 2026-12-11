@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $N\\ge 1$, the leading $N\\times N$ block of $D$ is invertible, and the corresponding block of $A$ is its inverse.",
+      "id": "kernel-inverse",
+      "lean_fragment": "  ∀ D A : ℕ → ℕ → ℝ,\n    (∀ n k : ℕ, 1 ≤ n → n < k → D n k = 0) →\n    (∀ n k : ℕ, 1 ≤ n → n < k → A n k = 0) →\n    (∀ N : ℕ, block D N * block A N = 1 ∧ block A N * block D N = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix an invertible real lower triangular kernel $D$ on the positive integers. Write $A=D^{-1}$ and $c_k=[q^k]C(q)$. The correlation statistic is\n\n$$\nS_n(C)=\\sum_{k=1}^{n}c_k^2,\\qquad\nW_n(D)=\\sum_{k=1}^{n}A(n,k)^2,\\qquad\nr_n(C,D)=\\frac{\\sum_{k=1}^{n}|c_k A(n,k)|}{n\\sqrt{S_n(C)W_n(D)}},\\qquad\nR(C,D)=\\sum_{n=1}^{\\infty}r_n(C,D).\n$$",
+      "id": "coefficient-and-row-formula",
+      "lean_fragment": "  let energy (v : ℕ → ℝ) (n : ℕ) : ℝ :=\n    Finset.sum (Finset.Icc 1 n) (fun k => (v k) ^ 2)\n  let rowScore (A : ℕ → ℕ → ℝ) (c : ℕ → ℝ) (n : ℕ) : ℝ :=\n    Finset.sum (Finset.Icc 1 n) (fun k => abs (c k * A n k)) /\n      ((n : ℝ) * Real.sqrt (energy c n * energy (A n) n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Follow the printed row formula and require $S_n(C)W_n(D)>0$ for every $n\\ge 1$. A score is finite when the row partial sums converge to a real number.",
+      "id": "defined-and-finite-scores",
+      "lean_fragment": "  let scores (A : ℕ → ℕ → ℝ) (coefficientClass : (ℕ → ℝ) → Prop) : Set ℝ :=\n    {r | 0 ≤ r ∧ ∃ c : ℕ → ℝ, coefficientClass c ∧\n      (∀ n : ℕ, 1 ≤ n → 0 < energy c n * energy (A n) n) ∧\n      Filter.Tendsto\n        (fun N : ℕ => Finset.sum (Finset.Icc 1 N) (fun n => rowScore A c n))\n        Filter.atTop (nhds r)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each of the two classes $C\\in\\mathbb{Q}[[q]]$ with $C(0)\\ne 0$ and $C\\in\\mathbb{Z}[[q]]$ with $C(0)=1$",
+      "id": "coefficient-classes",
+      "lean_fragment": "  let rationalSeries (c : ℕ → ℝ) : Prop :=\n    ∃ a : ℕ → ℚ, a 0 ≠ 0 ∧ ∀ k : ℕ, c k = (a k : ℝ)\n  let integerSeries (c : ℕ → ℝ) : Prop :=\n    ∃ a : ℕ → ℤ, a 0 = 1 ∧ ∀ k : ℕ, c k = (a k : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each of the two classes $C\\in\\mathbb{Q}[[q]]$ with $C(0)\\ne 0$ and $C\\in\\mathbb{Z}[[q]]$ with $C(0)=1$, can one find a concrete $C$ whose finite score $R(C,D)$ is a maximum or a minimum over the series with defined rows and finite scores in that class? Must such an extremizer exist for every such kernel?",
+      "id": "attained-extrema",
+      "lean_fragment": "  let hasExtremum (s : Set ℝ) : Prop :=\n    ∃ r : ℝ, IsLeast s r ∨ IsGreatest s r\n  ∀ D A : ℕ → ℕ → ℝ,\n    (∀ n k : ℕ, 1 ≤ n → n < k → D n k = 0) →\n    (∀ n k : ℕ, 1 ≤ n → n < k → A n k = 0) →\n    (∀ N : ℕ, block D N * block A N = 1 ∧ block A N * block D N = 1) →\n    hasExtremum (scores A rationalSeries) ∧ hasExtremum (scores A integerSeries)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-03664a9837fe1be8729c8d9165153541e8cefb30",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition asks whether every real kernel of this kind admits an extremizer in each of the rational and normalized integer classes. Each admissible series has positive denominators in every printed row and a finite total score.",
+      "credit": "Maxie Dion Schmidt posed the question in his 2022 doctoral dissertation. The cited Trureturing dossier records a later written counterexample for both coefficient classes.",
+      "motivation": "Schmidt seeks a concrete generating function that attains a finite maximum or minimum of a correlation statistic for a fixed invertible lower triangular kernel.",
+      "statement": "Fix an invertible real lower triangular kernel $D$ on the positive integers. Write $A=D^{-1}$ and $c_k=[q^k]C(q)$. The correlation statistic is\n\n$$\nS_n(C)=\\sum_{k=1}^{n}c_k^2,\\qquad\nW_n(D)=\\sum_{k=1}^{n}A(n,k)^2,\\qquad\nr_n(C,D)=\\frac{\\sum_{k=1}^{n}|c_k A(n,k)|}{n\\sqrt{S_n(C)W_n(D)}},\\qquad\nR(C,D)=\\sum_{n=1}^{\\infty}r_n(C,D).\n$$\n\nFor each of the two classes $C\\in\\mathbb{Q}[[q]]$ with $C(0)\\ne 0$ and $C\\in\\mathbb{Z}[[q]]$ with $C(0)=1$, can one find a concrete $C$ whose finite score $R(C,D)$ is a maximum or a minimum over the series with defined rows and finite scores in that class? Must such an extremizer exist for every such kernel?",
+      "title": "Finite extrema of Schmidt’s generating-function correlation statistic"
+    },
+    "zh": {
+      "contribution": "形式命题询问每个实值可逆下三角核是否在两类级数中分别有极值级数。两类分别是常数项非零的有理系数级数与常数项为一的整系数级数。候选级数按印刷公式计算，各行分母均须严格为正，总得分须有限。",
+      "credit": "Maxie Dion Schmidt 在二〇二二年博士论文中提出原问题。所引 Trureturing 档案记录了随后给出的书面反例，该反例同时覆盖两类系数级数。",
+      "motivation": "Schmidt 希望为给定的可逆下三角核找到一个具体的普通生成函数，使生成函数相关统计量取到有限的最大值或最小值。",
+      "statement": "固定一个定义在正整数指标上的实值可逆下三角核 $D$。记 $A=D^{-1}$，$c_k=[q^k]C(q)$。相关统计量定义为\n\n$$\nS_n(C)=\\sum_{k=1}^{n}c_k^2,\\qquad\nW_n(D)=\\sum_{k=1}^{n}A(n,k)^2,\\qquad\nr_n(C,D)=\\frac{\\sum_{k=1}^{n}|c_k A(n,k)|}{n\\sqrt{S_n(C)W_n(D)}},\\qquad\nR(C,D)=\\sum_{n=1}^{\\infty}r_n(C,D).\n$$\n\n分别考虑满足 $C(0)\\ne 0$ 的 $C\\in\\mathbb{Q}[[q]]$，以及满足 $C(0)=1$ 的 $C\\in\\mathbb{Z}[[q]]$。对于每一类，能否给出一个具体的 $C$，使其有限得分 $R(C,D)$ 在同类中各行均有定义、得分有限的级数里取到最大值或最小值？每个这样的核都必定存在极值级数吗？",
+      "title": "Schmidt 生成函数相关统计量的有限极值"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-174834-A0DC-SchmidtCorrelationStatisticFiniteExtrema",
+  "review_scope": {
+    "boundary_cases": "The first inverse diagonal entry is nonzero, so a zero first coefficient makes the first row undefined. The printed quotient uses only positive-degree coefficients. A divergent partial-sum sequence is outside the finite-score set.",
+    "correspondence": {
+      "conclusion": "The positive proposition requires every such kernel to have an attained finite minimum or maximum in each of the two classes independently.",
+      "correspondence": "Least and greatest scores belong to their score sets, so an extremum provides a generating-function witness and compares it with every other finite admissible score in that class.",
+      "definitions": "Definition Four dot Eighty and Proposition Four dot Eighty-One give leading block invertibility and the lower triangular inverse. Notation Five dot Eighty-Five and Equation One give the coefficients and the sum of normalized absolute-product row scores.",
+      "hypotheses": "The kernel and its inverse are lower triangular over the reals. In every positive row the denominator must be positive. Candidates have rational coefficients with a nonzero constant term or integer coefficients with constant term one, and their row partial sums converge to a real limit.",
+      "reviewer": "site-review-bMRv8L4CA-ynKiJxGsS2qzRGoXWFuuFZgUZUlD4WtSo",
+      "scope": "This is the universal existence question on real kernels for the printed quotient. The explicit Lambert-kernel investigations, proposed optimizer formulas, signed equivalence and conditional asymptotic prediction have their own source positions.",
+      "source_statement": "Schmidt's Question Five dot Eighty-Six asks for a concrete ordinary generating function that attains a finite maximum or minimum for a given invertible lower triangular kernel, in either of the two stated coefficient classes."
+    },
+    "dependencies": "The target uses finite real matrices, finite sums and real limits and order from Mathlib. The source correspondence is anchored in Schmidt's fixed dissertation, and the later dossier provides independent written counterexample evidence.",
+    "domains": "Positive natural indices specify the matrix entries and all row sums. The coefficient sequences also have a degree-zero entry for the separate rational and integer membership conditions. Score limits lie in the reals.",
+    "nonvacuity": "The cited integer kernel and its compatible inverse satisfy the matrix hypotheses. The dossier exhibits polynomials of constant term one with all rows defined and finite scores, giving members in both score sets.",
+    "preparer": "site-publication-03664a9837fe1be8729c8d9165153541e8cefb30",
+    "reviewer": "site-review-bMRv8L4CA-ynKiJxGsS2qzRGoXWFuuFZgUZUlD4WtSo",
+    "source_sha256": "f67d721a309cb0d5e618bd7cebad24b83744ded933aae45e0c95340b4114eadb",
+    "target_digest": "e70c04da2d0af84b9a56587ad01a98a8a45cb993bb8f8174856b0f07e523f5af"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Maxie Dion Schmidt"
+    ],
+    "locator": "Notation Five dot Eighty-Five, Equation One and Question Five dot Eighty-Six, printed pages seventy-nine to eighty, PDF pages ninety-six to ninety-seven.",
+    "path": "README.md",
+    "prior_credit": "Maxie Dion Schmidt posed the optimization question. The cited Trureturing dossier records a written counterexample using one fixed integer kernel, with an unattained infimum and unbounded finite scores in both coefficient classes.",
+    "revision": "03664a9837fe1be8729c8d9165153541e8cefb30",
+    "sha256": "f67d721a309cb0d5e618bd7cebad24b83744ded933aae45e0c95340b4114eadb"
+  },
+  "source_digest": "f67d721a309cb0d5e618bd7cebad24b83744ded933aae45e0c95340b4114eadb",
+  "sources": {
+    "README.md": {
+      "sha256": "f67d721a309cb0d5e618bd7cebad24b83744ded933aae45e0c95340b4114eadb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let block (K : ℕ → ℕ → ℝ) (N : ℕ) : Matrix (Fin N) (Fin N) ℝ :=\n    fun i j => K (i.val + 1) (j.val + 1)\n  let energy (v : ℕ → ℝ) (n : ℕ) : ℝ :=\n    Finset.sum (Finset.Icc 1 n) (fun k => (v k) ^ 2)\n  let rowScore (A : ℕ → ℕ → ℝ) (c : ℕ → ℝ) (n : ℕ) : ℝ :=\n    Finset.sum (Finset.Icc 1 n) (fun k => abs (c k * A n k)) /\n      ((n : ℝ) * Real.sqrt (energy c n * energy (A n) n))\n  let scores (A : ℕ → ℕ → ℝ) (coefficientClass : (ℕ → ℝ) → Prop) : Set ℝ :=\n    {r | 0 ≤ r ∧ ∃ c : ℕ → ℝ, coefficientClass c ∧\n      (∀ n : ℕ, 1 ≤ n → 0 < energy c n * energy (A n) n) ∧\n      Filter.Tendsto\n        (fun N : ℕ => Finset.sum (Finset.Icc 1 N) (fun n => rowScore A c n))\n        Filter.atTop (nhds r)}\n  let rationalSeries (c : ℕ → ℝ) : Prop :=\n    ∃ a : ℕ → ℚ, a 0 ≠ 0 ∧ ∀ k : ℕ, c k = (a k : ℝ)\n  let integerSeries (c : ℕ → ℝ) : Prop :=\n    ∃ a : ℕ → ℤ, a 0 = 1 ∧ ∀ k : ℕ, c k = (a k : ℝ)\n  let hasExtremum (s : Set ℝ) : Prop :=\n    ∃ r : ℝ, IsLeast s r ∨ IsGreatest s r\n  ∀ D A : ℕ → ℕ → ℝ,\n    (∀ n k : ℕ, 1 ≤ n → n < k → D n k = 0) →\n    (∀ n k : ℕ, 1 ≤ n → n < k → A n k = 0) →\n    (∀ N : ℕ, block D N * block A N = 1 ∧ block A N * block D N = 1) →\n    hasExtremum (scores A rationalSeries) ∧ hasExtremum (scores A integerSeries)\n",
+    "state": "preparing",
+    "target_digest": "e70c04da2d0af84b9a56587ad01a98a8a45cb993bb8f8174856b0f07e523f5af"
+  },
+  "target_id": "proposition"
+}
