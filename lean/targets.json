@@ -24,6 +24,30 @@
           "value": "厘清可逆下三角核的相关统计量是否必定取到有限极值，并按论文印刷公式分别考察有理系数级数和常数项为一的整系数级数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first inverse diagonal entry is nonzero, so a zero first coefficient makes the first row undefined. The printed quotient uses only positive-degree coefficients. A divergent partial-sum sequence is outside the finite-score set.",
+        "correspondence": {
+          "conclusion": "The positive proposition requires every such kernel to have an attained finite minimum or maximum in each of the two classes independently.",
+          "correspondence": "Least and greatest scores belong to their score sets, so an extremum provides a generating-function witness and compares it with every other finite admissible score in that class.",
+          "definitions": "Definition Four dot Eighty and Proposition Four dot Eighty-One give leading block invertibility and the lower triangular inverse. Notation Five dot Eighty-Five and Equation One give the coefficients and the sum of normalized absolute-product row scores.",
+          "hypotheses": "The kernel and its inverse are lower triangular over the reals. In every positive row the denominator must be positive. Candidates have rational coefficients with a nonzero constant term or integer coefficients with constant term one, and their row partial sums converge to a real limit.",
+          "reviewer": "site-review-bMRv8L4CA-ynKiJxGsS2qzRGoXWFuuFZgUZUlD4WtSo",
+          "scope": "This is the universal existence question on real kernels for the printed quotient. The explicit Lambert-kernel investigations, proposed optimizer formulas, signed equivalence and conditional asymptotic prediction have their own source positions.",
+          "source_statement": "Schmidt's Question Five dot Eighty-Six asks for a concrete ordinary generating function that attains a finite maximum or minimum for a given invertible lower triangular kernel, in either of the two stated coefficient classes."
+        },
+        "dependencies": "The target uses finite real matrices, finite sums and real limits and order from Mathlib. The source correspondence is anchored in Schmidt's fixed dissertation, and the later dossier provides independent written counterexample evidence.",
+        "domains": "Positive natural indices specify the matrix entries and all row sums. The coefficient sequences also have a degree-zero entry for the separate rational and integer membership conditions. Score limits lie in the reals.",
+        "evidence": {
+          "audit_sha256": "7b5d8d4967017f136fe48af524660f7b33ac2b24ddaed3518702a126cff6b39e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4e3ff0d6c039264b82037e58c9b421a269e626daa7adc5d7f2c01a5010958294"
+        },
+        "nonvacuity": "The cited integer kernel and its compatible inverse satisfy the matrix hypotheses. The dossier exhibits polynomials of constant term one with all rows defined and finite scores, giving members in both score sets.",
+        "preparer": "site-publication-03664a9837fe1be8729c8d9165153541e8cefb30",
+        "reviewer": "site-review-bMRv8L4CA-ynKiJxGsS2qzRGoXWFuuFZgUZUlD4WtSo",
+        "source_sha256": "f67d721a309cb0d5e618bd7cebad24b83744ded933aae45e0c95340b4114eadb",
+        "target_digest": "e70c04da2d0af84b9a56587ad01a98a8a45cb993bb8f8174856b0f07e523f5af"
+      },
       "source": {
         "authors": [
           "Maxie Dion Schmidt"
@@ -34,7 +58,7 @@
         "revision": "03664a9837fe1be8729c8d9165153541e8cefb30",
         "sha256": "f67d721a309cb0d5e618bd7cebad24b83744ded933aae45e0c95340b4114eadb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e70c04da2d0af84b9a56587ad01a98a8a45cb993bb8f8174856b0f07e523f5af"
     }
   }
