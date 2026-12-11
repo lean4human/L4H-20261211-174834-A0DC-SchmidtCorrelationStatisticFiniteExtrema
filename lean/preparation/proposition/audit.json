@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The size-zero block is empty and satisfies the product condition automatically. The row and column at index zero never enter the source formula.",
+      "clause": "kernel-inverse",
+      "conclusion": "The existence conclusion is conditional on those hypotheses for each kernel. Its score uses entries of the inverse matrix in the same row and column order as the paper.",
+      "definitions": "The block definition shifts both finite indices by one. Definition Four dot Eighty and Proposition Four dot Eighty-One identify invertibility and the inverse on these leading blocks.",
+      "dependencies": "The statement uses finite square real matrices and the source definition of leading block invertibility. Lower triangularity makes the smaller leading inverses agree on overlaps.",
+      "hypotheses": "Both matrices vanish above the diagonal at positive row indices, and both orders of every block product are the identity. Unique compatible lower triangular inverses give a single inverse kernel.",
+      "nonvacuity": "The dossier's integer unit lower triangular kernel and its inverse satisfy the block conditions, so this domain includes an actual instance addressed by the question.",
+      "quantifiers": "The question treats a fixed but arbitrary invertible lower triangular kernel. Lean quantifies over the kernel and its inverse together, with inverse conditions at every leading size.",
+      "scope_and_credit": "The dissertation introduces kernels over the complex numbers. This target takes the real specialization of Schmidt's ordered optimization question, which suffices to test a universal guarantee.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient of degree zero is outside all row sums. For the first row the sums each have a single term, and a defined first row has score one.",
+      "clause": "coefficient-and-row-formula",
+      "conclusion": "Lean divides the sum of absolute products by the row index times the square root of the product of the two sum-of-squares energies, as in Equation One.",
+      "definitions": "The coefficient sequence stores the coefficients of the ordinary generating function. Lean sums squares for each energy and takes the absolute value of every individual product before adding.",
+      "dependencies": "The formula uses finite sums, real absolute value and real square root. It has no input arithmetic functions from the weighted convolution because the paper's statistic already depends on the series and kernel alone.",
+      "hypotheses": "Rows are evaluated on real coefficient and inverse-kernel entries with positive energy product. The positive row index supplies the remaining nonzero denominator factor.",
+      "nonvacuity": "A nonzero first coefficient makes every coefficient energy positive. The inverse of an invertible lower triangular kernel has a nonzero diagonal, giving positive inverse-row energy.",
+      "quantifiers": "The row formula ranges over positive row indices. Each of the numerator and the two energy sums ranges from the first through the current coefficient at that row.",
+      "scope_and_credit": "Schmidt's Notation Five dot Eighty-Five and Equation One supply the coefficient extraction and absolute-product formula. The later signed and visualization formulas have separate scopes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero first coefficient makes the first printed row denominator vanish and excludes that series. An empty truncation is harmless, and a divergent row sum supplies no real score.",
+      "clause": "defined-and-finite-scores",
+      "conclusion": "Every admitted score is finite and is attained by a series in the designated class. Every series with a defined row sequence and a convergent sum supplies such a score.",
+      "definitions": "The score set is formed using a real limit of partial sums taken along all natural truncation lengths. This is the ordinary sum of the nonnegative row scores when finite.",
+      "dependencies": "The definition combines the printed quotient's domain, nonnegativity of its terms and convergence of real partial sums. The number zero is a bound required by the text and is automatic under these conditions.",
+      "hypotheses": "Strict positivity of the product of the two real energies imposes precisely defined denominators at positive indices. The nonnegative limit requirement records the explicit lower endpoint in the question.",
+      "nonvacuity": "The dossier gives admissible polynomials in both coefficient classes for its fixed integer kernel. Their row scores vanish beyond the finite support and the exceptional second row.",
+      "quantifiers": "For each candidate score in each class, the set requires a coefficient witness whose denominator is defined in every positive row and whose partial sums converge to that real score.",
+      "scope_and_credit": "This clause follows the literal domain of Schmidt's Equation One and his finite-score comparison. The paper gives separate visualization choices, and the frozen assumptions identify which formula is being used.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Constant terms remain relevant to class membership even though row sums begin at degree one. A series with only the constant coefficient fails the row-definedness condition.",
+      "clause": "coefficient-classes",
+      "conclusion": "The class predicates give exactly the two families of scores to be compared. The existential rational and integer coefficient sequences each describe series in their respective domain.",
+      "definitions": "A rational or integer sequence specifies an ordinary formal power series by its coefficients. The real score is computed after casting each coefficient from the corresponding field or ring.",
+      "dependencies": "The target uses the canonical casts from rational and integer coefficients into the reals and needs only coefficient sequences because the statistic evaluates no series at a numerical argument.",
+      "hypotheses": "The rational coefficient of degree zero must be nonzero. The integer coefficient of degree zero must equal one. The two classes share the same row-definedness and convergence requirements.",
+      "nonvacuity": "The dossier uses polynomials with integer coefficients and constant term one, so its score witnesses also belong to the rational class with nonzero constant term.",
+      "quantifiers": "The two classes are assessed independently. For each class Lean quantifies over every coefficient of a witness sequence, including the coefficient of degree zero.",
+      "scope_and_credit": "Both coefficient classes and the two constant-term conditions are taken directly from Schmidt's Question Five dot Eighty-Six across its printed page break.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unattained infimum, an unattained supremum or a divergent row sum cannot act as an extremizing score. An empty score set would meet neither of the two membership conditions.",
+      "clause": "attained-extrema",
+      "conclusion": "The target asks the affirmative universal existence question. Its negation can be witnessed by one admissible kernel with a class having neither an attained minimum nor an attained maximum.",
+      "definitions": "A least or greatest element of a score set is a member of that set and bounds every member in the corresponding direction. Membership supplies the series witness.",
+      "dependencies": "The conclusion combines set membership, real order and the previously defined score sets. It uses the disjunction between least and greatest values separately in each class.",
+      "hypotheses": "Each comparison uses the same fixed kernel and one coefficient class throughout, with only defined rows and finite total scores admitted to the set.",
+      "nonvacuity": "For the fixed integer counterexample, the dossier records actual finite score witnesses in both classes and shows that each score set has an unattained infimum and is unbounded above.",
+      "quantifiers": "For each admissible kernel, the rational score set and the integer score set each have their own existential score and their own choice of minimum or maximum.",
+      "scope_and_credit": "The existence question belongs to Maxie Dion Schmidt. The fixed Trureturing dossier gives a subsequent written negative answer for the real specialization in both stated classes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4e3ff0d6c039264b82037e58c9b421a269e626daa7adc5d7f2c01a5010958294",
+  "repository": "lean4human/L4H-20261211-174834-A0DC-SchmidtCorrelationStatisticFiniteExtrema",
+  "reviewer_operation": "site-review-bMRv8L4CA-ynKiJxGsS2qzRGoXWFuuFZgUZUlD4WtSo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review reads the whole question across the page break together with its preceding notation, printed row formula and the dissertation's definitions of kernel and inverse. The five clauses cover the positive-index kernel and inverse, coefficient representation, row expression, finite defined score domain, both series classes and attainment of a maximum or minimum for an arbitrary real kernel. The independence from the arithmetic convolution inputs is present in the statistic's arguments. The declared real and literal-quotient scopes agree across the frozen manuscript, both publication locales and the Lean proposition.",
+  "source_digest": "f67d721a309cb0d5e618bd7cebad24b83744ded933aae45e0c95340b4114eadb",
+  "target_id": "proposition"
+}
