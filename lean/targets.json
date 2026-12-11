@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-174834-A0DC-SchmidtCorrelationStatisticFiniteExtrema",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix an invertible real lower triangular kernel $D$ on the positive integers. Write $A=D^{-1}$ and $c_k=[q^k]C(q)$. The correlation statistic is\n\n$$\nS_n(C)=\\sum_{k=1}^{n}c_k^2,\\qquad\nW_n(D)=\\sum_{k=1}^{n}A(n,k)^2,\\qquad\nr_n(C,D)=\\frac{\\sum_{k=1}^{n}|c_k A(n,k)|}{n\\sqrt{S_n(C)W_n(D)}},\\qquad\nR(C,D)=\\sum_{n=1}^{\\infty}r_n(C,D).\n$$\n\nFor each of the two classes $C\\in\\mathbb{Q}[[q]]$ with $C(0)\\ne 0$ and $C\\in\\mathbb{Z}[[q]]$ with $C(0)=1$, can one find a concrete $C$ whose finite score $R(C,D)$ is a maximum or a minimum over the series with defined rows and finite scores in that class? Must such an extremizer exist for every such kernel?",
+          "title": "Finite extrema of Schmidt’s generating-function correlation statistic",
+          "value": "Determines whether finite correlation maxima or minima are guaranteed for an invertible triangular kernel. The rational and normalized integer series are assessed separately under the row formula printed in the dissertation."
+        },
+        "zh": {
+          "statement": "固定一个定义在正整数指标上的实值可逆下三角核 $D$。记 $A=D^{-1}$，$c_k=[q^k]C(q)$。相关统计量定义为\n\n$$\nS_n(C)=\\sum_{k=1}^{n}c_k^2,\\qquad\nW_n(D)=\\sum_{k=1}^{n}A(n,k)^2,\\qquad\nr_n(C,D)=\\frac{\\sum_{k=1}^{n}|c_k A(n,k)|}{n\\sqrt{S_n(C)W_n(D)}},\\qquad\nR(C,D)=\\sum_{n=1}^{\\infty}r_n(C,D).\n$$\n\n分别考虑满足 $C(0)\\ne 0$ 的 $C\\in\\mathbb{Q}[[q]]$，以及满足 $C(0)=1$ 的 $C\\in\\mathbb{Z}[[q]]$。对于每一类，能否给出一个具体的 $C$，使其有限得分 $R(C,D)$ 在同类中各行均有定义、得分有限的级数里取到最大值或最小值？每个这样的核都必定存在极值级数吗？",
+          "title": "Schmidt 生成函数相关统计量的有限极值",
+          "value": "厘清可逆下三角核的相关统计量是否必定取到有限极值，并按论文印刷公式分别考察有理系数级数和常数项为一的整系数级数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Maxie Dion Schmidt"
+        ],
+        "locator": "Notation Five dot Eighty-Five, Equation One and Question Five dot Eighty-Six, printed pages seventy-nine to eighty, PDF pages ninety-six to ninety-seven.",
+        "path": "README.md",
+        "prior_credit": "Maxie Dion Schmidt posed the optimization question. The cited Trureturing dossier records a written counterexample using one fixed integer kernel, with an unattained infimum and unbounded finite scores in both coefficient classes.",
+        "revision": "03664a9837fe1be8729c8d9165153541e8cefb30",
+        "sha256": "f67d721a309cb0d5e618bd7cebad24b83744ded933aae45e0c95340b4114eadb"
+      },
+      "state": "preparing",
+      "target_digest": "e70c04da2d0af84b9a56587ad01a98a8a45cb993bb8f8174856b0f07e523f5af"
+    }
+  }
 }
